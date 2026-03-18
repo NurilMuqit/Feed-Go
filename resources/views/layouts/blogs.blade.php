@@ -77,12 +77,17 @@
                 {{ $index == 3 ? 'h-60 w-50 place-self-start' : '' }}">
                 <img src="{{ asset('storage/' . $article->thumbnail) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="{{ $article->title }}"/>
                 <div class="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors duration-300"></div>
-                <span class="absolute top-3 left-3 {{ $badgeColor }} text-white text-xs px-3 py-1 rounded-full">
-                    {{ $article->category->category }}
-                </span>
-                <p class="absolute bottom-3 left-3 right-3 text-white text-sm font-semibold">
-                    {{ $article->title }}
-                </p>
+                <div class="absolute top-3 left-3 right-3 text-left space-y-2">
+                    
+                    <span class="{{ $badgeColor }} inline-block text-white text-xs px-3 py-1 rounded-full">
+                        {{ $article->category->category }}
+                    </span>
+                
+                    <p class="text-white text-sm font-semibold leading-snug">
+                        {{ $article->title }}
+                    </p>
+                
+                </div>
             </a>
             @empty
             <div class="col-span-2 text-center py-10 text-gray-500">
@@ -112,7 +117,7 @@
             @endphp
 
             <a href="{{ route('article.show', $article->slug) }}" 
-               class="bg-white rounded-xl overflow-hidden border shadow-sm hover:shadow-lg transition 
+               class="bg-white rounded-xl overflow-hidden border shadow-sm hover:shadow-lg transition transform hover:-translate-y-1 duration-300 
                       {{ $index == 0 ? 'row-span-2' : '' }}">
 
                 <div class="relative {{ $index == 0 ? 'h-72' : 'h-52' }}">
@@ -126,17 +131,17 @@
                 </div>
             
                 <div class="p-5">
-                    <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2">
+                    <h3 class="font-semibold text-[#2D5016] mb-2 line-clamp-3 text-left">
                         {{ $article->title }}
                     </h3>
                 
-                    <p class="text-sm text-gray-600 mb-4 line-clamp-3">
+                    <p class="text-sm text-[#6B7280] mb-4 line-clamp-3 text-left">
                         {{ $article->short_description }}
                     </p>
                 
                     <div class="flex items-center justify-between text-sm text-gray-500">
-                        <span class="flex items-center gap-2"> <x-svg.calendar-icon class="text-[#2D5016] w-5 h-5"/> {{ $article->created_at->format('d M Y') }} </span>
-                        <span class="text-[#F4B000] font-medium">Lihat Artikel →</span>
+                        <span class="flex text-[#2D5016] items-center gap-2"> <x-svg.calendar-icon class="text-[#2D5016] w-5 h-5"/> {{ $article->created_at->format('d M Y') }} </span>
+                        <span class="text-[#2D5016] font-medium">Baca Artikel →</span>
                     </div>
                 </div>
             </a>
@@ -165,8 +170,8 @@
                             <p class="text-xs font-medium text-[#6B7280]">
                                 {{ $article->title }}
                             </p>
-                            <span class="text-xs text-gray-500 flex items-center gap-1">
-                                <x-svg.calendar-icon class="text-[#515A6CB2] w-4 h-4"/> {{ $article->created_at->format('d M Y') }} · Lihat Artikel →
+                            <span class="text-xs text-[#2D5016] flex items-center gap-1">
+                                <x-svg.calendar-icon class="text-[#515A6CB2] w-4 h-4"/> <span class="text-[#515A6CB2]">{{ $article->created_at->format('d M Y') }}</span> | Lihat Artikel →
                             </span>
                         </div>
                         <div class="relative">

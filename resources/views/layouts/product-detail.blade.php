@@ -7,16 +7,6 @@
 @section('header-content')
 <div class="max-w-6xl mx-auto px-6 py-6 items-center">
 
-    <div class="flex items-center gap-2 text-sm text-white/80 mb-6">
-        <a href="{{ route('beranda') }}" class="hover:underline">Beranda</a>
-        <x-svg.right-icon class="w-4 h-4 opacity-70" />
-        <a href="{{ route('produk') }}" class="hover:underline">Produk</a>
-        <x-svg.right-icon class="w-4 h-4 opacity-70" />
-        <span class="text-white font-medium">
-            {{ $product->category->category }}
-        </span>
-    </div>
-
     <div class="grid md:grid-cols-2 gap-10 items-center">
 
         <div x-data="{
@@ -82,7 +72,7 @@
 
         <div class="space-y-4">
             <h1 class="text-2xl md:text-3xl font-semibold text-white">
-                {{ $product->product_name }} - <span class="text-[#EAAA00]"> {{ $product->category->category }} </span>
+                {{ $product->product_name }} - <span class="text-[#EAAA00]"> {{ Str::title($product->category->category) }} </span>
             </h1>
 
             <div class="flex items-center gap-3">
@@ -123,5 +113,12 @@
     </div>
 </div>
 @endsection
-
+<section class="flex">
+    <div>
+        deskripsi
+    </div>
+    <div>
+        ulasan
+    </div>
+</section>
 @endsection
