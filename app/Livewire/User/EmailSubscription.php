@@ -12,7 +12,7 @@ class EmailSubscription extends Component
     public function subscribe()
     {
         $this->validate([
-            'email' => ['required', 'email', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:email_subscriptions,email'],
         ]);
 
         $subscription = EmailSubscriptionModel::where('email', $this->email)->first();
