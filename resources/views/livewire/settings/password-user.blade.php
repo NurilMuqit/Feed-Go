@@ -32,7 +32,6 @@
                             <input wire:model="current_password" type="password" autocomplete="current-password"
                                 class="w-full sm:col-span-2 border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
                                 required>
-
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 sm:items-center gap-2 sm:gap-4">
@@ -44,7 +43,6 @@
                             <input wire:model="password" type="password" autocomplete="new-password"
                                 class="w-full sm:col-span-2 border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
                                 required>
-
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 sm:items-center gap-2 sm:gap-4">
@@ -59,16 +57,23 @@
                                 autocomplete="new-password"
                                 class="w-full sm:col-span-2 border rounded px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none"
                                 required>
-
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3">
 
-                            <div></div>
-
                             <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
                                 <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded">Simpan</button>
                                 <x-action-message class="text-green-600 text-sm" on="password-updated"> Password berhasil diperbarui.</x-action-message>
+                                @error('current_password')
+                                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                                @enderror
+                                @if (!$errors->has('current_password'))
+                                    @error('password')
+                                        <p class="text-red-500 text-xs mt-1">
+                                            {{ $message }}
+                                        </p>
+                                    @enderror
+                                @endif
                             </div>
 
                         </div>

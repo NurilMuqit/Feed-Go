@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('news_letters', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('content');
+            $table->text('content');
             $table->timestamp('sent_at')->nullable();
             $table->timestamps();
         });
